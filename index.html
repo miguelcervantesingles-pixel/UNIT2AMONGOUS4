@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="en">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AT SCHOOL – 4th Grade</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Fredoka','Comic Sans MS','Chalkboard SE',cursive,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 15% 15%,#6a2cd8,transparent 45%),radial-gradient(circle at 85% 80%,#ff3d8b66,transparent 45%),linear-gradient(160deg,#1b0b52,#08052a)}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fl{position:absolute;bottom:-150px;animation:rise linear infinite;opacity:.9}
+@keyframes rise{to{transform:translateY(-130vh) rotate(var(--r,360deg))}}
+@media (prefers-reduced-motion:reduce){.fl{animation-duration:90s!important}}
+#app{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:14px}
+.screen{display:none}.screen.on{display:block}
+.card{background:rgba(20,10,70,.72);border:4px solid #fff;border-radius:28px;padding:20px;box-shadow:0 8px 0 #00000055,0 0 40px #8a46e066;backdrop-filter:blur(4px)}
+h1{font-size:clamp(2.2rem,8vw,4.2rem);margin:6px 0;line-height:1;text-align:center;color:#ffe14a;text-shadow:4px 4px 0 #e5262e,8px 8px 0 #0006;letter-spacing:1px}
+.sub{text-align:center;font-size:1.3rem;margin:4px 0 14px}
+.by{text-align:center;font-size:1rem;opacity:.9;margin-top:14px}
+.hero{display:flex;justify-content:center;gap:6px;align-items:flex-end}
+.hero svg{width:70px;animation:bob 1.4s ease-in-out infinite}
+.hero svg:nth-child(2n){animation-delay:.3s}.hero svg:nth-child(3n){animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-14px) rotate(6deg)}}
+input{width:100%;font:inherit;font-size:1.4rem;padding:12px 16px;border-radius:18px;border:4px solid #2ec5ff;background:#fff;color:#1b0b52;text-align:center;outline:none}
+input:focus{border-color:#ffe14a;box-shadow:0 0 0 4px #ffe14a88}
+.btn{font:inherit;font-weight:700;font-size:1.3rem;border:4px solid #fff;border-radius:20px;padding:12px 22px;color:#fff;cursor:pointer;box-shadow:0 6px 0 #0007;transition:transform .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #0007}
+.btn:focus-visible,.chip:focus-visible{outline:4px solid #ffe14a}
+.A{background:#e5262e}.B{background:#22a85a}.go{background:#7a3fd1}.alt{background:#ff8a1f}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.row .btn{flex:1;min-width:130px}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600;font-size:1.05rem;margin-bottom:8px}
+.pill{background:#ffffff22;border:3px solid #fff;border-radius:999px;padding:3px 14px}
+.imps{display:flex;gap:2px;justify-content:center;margin-bottom:6px}
+.imps svg{width:24px;transition:.5s}.imps .x{opacity:.15;filter:grayscale(1)}
+.arena{position:relative;height:190px;border-radius:22px;background:linear-gradient(#0b1034,#26305f);border:4px solid #fff;overflow:hidden;margin-bottom:12px}
+.arena:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#4a5385 0 30px,#3c4475 30px 60px)}
+.arena.dark{animation:flick .5s 3}
+@keyframes flick{50%{background:#000}}
+.actor{position:absolute;bottom:16px;width:110px;z-index:2;transition:transform .6s ease-in-out}
+#pl{left:6%}#en{right:6%}
+.actor svg{width:100%;display:block}
+#en svg{transform:scaleX(-1)}
+.hit svg{animation:sh .3s 3;filter:drop-shadow(0 0 14px red)}
+.dead svg{animation:die 1s forwards}
+@keyframes die{to{transform:translateY(-70px) rotate(520deg) scale(.1);opacity:0}}
+#en.dead svg{animation:die2 1s forwards}
+@keyframes die2{to{transform:scaleX(-1) translateY(-70px) rotate(-520deg) scale(.1);opacity:0}}
+.fx{position:absolute;left:50%;top:40%;font-size:4rem;z-index:3;transform:translate(-50%,-50%);display:none}
+.fx.on{display:block;animation:pop .7s}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.2)}60%{transform:translate(-50%,-50%) scale(1.5) rotate(20deg)}}
+.zone{min-height:68px;border:4px dashed #ffe14a;border-radius:18px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#0004}
+.pool{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px}
+.chip{font:inherit;font-weight:700;font-size:1.3rem;padding:8px 16px;border-radius:16px;border:3px solid #fff;color:#1b0b52;background:#2ec5ff;cursor:pointer;box-shadow:0 4px 0 #0006}
+.chip:nth-child(2n){background:#ffe14a}.chip:nth-child(3n){background:#ff9ad5}.chip:nth-child(4n){background:#8dff9e}
+.chip:hover{transform:rotate(-3deg) scale(1.07)}
+.qm{font-size:2rem;font-weight:700;color:#ffe14a}
+.big{font-size:clamp(1.5rem,5vw,2.3rem);font-weight:700;text-align:center;color:#8dff9e;margin:6px 0 12px}
+.hint{text-align:center;margin:0 0 8px;font-size:1.1rem}
+.ov{position:fixed;inset:0;background:#000c;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.ov .card{max-width:600px;width:100%;text-align:center;max-height:92vh;overflow:auto}
+.sus{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-top:12px}
+.sus button{background:#ffffff18;border:4px solid #fff;border-radius:18px;color:#fff;font:inherit;font-weight:700;padding:6px;cursor:pointer}
+.sus button:hover{background:#ffffff44;transform:scale(1.07)}
+.sus svg{width:60px}
+.ans{background:#ffffff22;border-radius:14px;padding:8px;margin:10px 0;font-size:1.1rem}
+#warn{display:none;background:#e5262e;border:3px solid #fff;border-radius:14px;padding:8px;text-align:center;font-weight:700;margin-bottom:10px}
+.cert{margin-top:6px;text-align:center;border:6px solid #ffe14a;border-radius:26px;padding:20px 14px;background:linear-gradient(145deg,#7a3fd1,#e5262e 60%,#ff8a1f);box-shadow:0 0 0 6px #fff inset}
+.cert h2{margin:4px 0;font-size:clamp(1.6rem,6vw,2.4rem);color:#ffe14a;text-shadow:3px 3px 0 #0007}
+.score{font-size:clamp(4rem,20vw,7.5rem);font-weight:700;line-height:1;text-shadow:5px 5px 0 #0007}
+.nm{font-size:1.8rem;font-weight:700;margin:6px 0}
+.small{font-size:1rem;opacity:.95;margin:4px 0}
+.lose h2{font-size:2.4rem;color:#ff5c5c;text-align:center}
+.conf{position:fixed;top:-30px;font-size:2rem;z-index:11;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body class="notranslate" translate="no">
+<div id="bg"></div>
+<div id="app" translate="no">
+<div id="warn">⚠ Translated page detected! This will be noted on your result.</div>
+
+<section id="s0" class="screen on"><div class="card">
+ <div class="hero" id="hero"></div>
+ <h1>AT SCHOOL</h1>
+ <p class="sub">4th Grade · Crew vs. Impostors</p>
+ <p class="hint">Type your name and choose your group to start the mission!</p>
+ <input id="nm" maxlength="30" placeholder="Your name here..." autocomplete="off" aria-label="Your name">
+ <div class="row"><button class="btn A" onclick="start('A')">Group A</button><button class="btn B" onclick="start('B')">Group B</button></div>
+ <p class="by">Created by Teacher Lizbeth Garay Alvarado</p>
+</div></section>
+
+<section id="s1" class="screen">
+ <div class="hud"><span class="pill" id="who"></span><span class="pill" id="rnd"></span><span class="pill" id="sc"></span></div>
+ <div class="imps" id="imps"></div>
+ <div class="arena" id="arena"><div class="actor" id="pl"></div><div class="actor" id="en"></div><div class="fx" id="fx"></div></div>
+ <div class="card">
+  <div id="ph1">
+   <p class="hint">Put the words in order to make the question.</p>
+   <div style="display:flex;align-items:center;gap:8px"><div class="zone" id="ans" style="flex:1"></div><span class="qm" id="qm"></span></div>
+   <div class="pool" id="pool"></div>
+   <div class="row"><button class="btn alt" onclick="reset()">Reset</button><button class="btn go" onclick="checkOrder()">Check order</button></div>
+  </div>
+  <div id="ph2" style="display:none">
+   <p class="hint">Great! Now write it in Spanish:</p>
+   <div class="big" id="eng"></div>
+   <input id="es" placeholder="Escribe la traducción..." autocomplete="off" aria-label="Spanish translation">
+   <div class="row"><button class="btn A" onclick="checkTr()">Attack! 🔪</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="s2" class="screen"><div class="card" id="end"></div></section>
+</div>
+
+<div class="ov" id="ov"><div class="card" id="ovc"></div></div>
+
+<script>
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const COL=[["Red","#e5262e"],["Purple","#8a46e0"],["Orange","#ff8a1f"],["Green","#22c55e"],["Yellow","#f7e13a"]];
+const crew=(c,v="#a8eaff")=>`<svg viewBox="0 0 100 120" aria-hidden="true"><rect x="6" y="48" width="20" height="46" rx="9" fill="${c}" stroke="#000" stroke-width="4" style="filter:brightness(.75)"/><path d="M24 54C24 14 88 14 88 54V96H68V86H46V96H24Z" fill="${c}" stroke="#000" stroke-width="4" stroke-linejoin="round"/><rect x="50" y="30" width="42" height="26" rx="13" fill="${v}" stroke="#000" stroke-width="4"/><rect x="72" y="35" width="14" height="6" rx="3" fill="#fff" opacity=".8"/></svg>`;
+const SHADOW=crew("#2b2b40","#ff3b3b");
+const Q=[
+{w:"WHERE IS SID",x:"",q:1,g:[["donde"], ["sid"]],es:"¿Dónde está Sid?"},
+{w:"WHERE IS LUISA",x:"",q:1,g:[["donde"], ["luisa", "luis"]],es:"¿Dónde está Luisa?"},
+{w:"WHERE IS MARIO",x:"",q:1,g:[["donde"], ["mario"]],es:"¿Dónde está Mario?"},
+{w:"WHERE’S JOSE",x:"",q:1,g:[["donde"], ["jose"]],es:"¿Dónde está José?"},
+{w:"WHERE’S JULIE",x:"",q:1,g:[["donde"], ["julie", "juli"]],es:"¿Dónde está Julie?"},
+{w:"WHERE ARE THEY",x:"",q:1,g:[["donde"], ["estan", "ellos", "ellas"]],es:"¿Dónde están ellos?"},
+{w:"WHAT’S SHE DOING",x:"",q:1,g:[["que"], ["ella"], ["hacie", "hace"]],es:"¿Qué está haciendo ella?"},
+{w:"WHAT’S HE DOING",x:"",q:1,g:[["que"], [" el "], ["hacie", "hace"]],es:"¿Qué está haciendo él?"},
+{w:"WHAT ARE THEY DOING",x:"",q:1,g:[["que"], ["hacie", "hacen"]],es:"¿Qué están haciendo ellos?"},
+{w:"WHAT ARE YOU DOING",x:"",q:1,g:[["que"], ["hacie", "haces", "hacen"]],es:"¿Qué estás haciendo?"}];
+const N=Q.length;
+let S={},AC;
+function tone(f,d=.15,t="square",dl=0){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+dl;o.type=t;o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.07,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+const sfx={ok:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.12,"square",i*.09)),bad:()=>[300,220,150].forEach((f,i)=>tone(f,.2,"sawtooth",i*.12)),pick:()=>tone(520,.06),stab:()=>tone(900,.08,"sawtooth")};
+
+/* floating background */
+(function(){const bg=$("bg"),cols=["#ff3d8b","#2ec5ff","#ffe14a","#8dff9e","#ff8a1f","#b47bff","#e5262e"],em=["⭐", "✨", "📚", "✏️", "🎒", "🍎", "🔔", "🌟"];
+for(let i=0;i<22;i++){const d=document.createElement("div");d.className="fl";d.style.left=Math.random()*96+"%";d.style.animationDuration=14+Math.random()*26+"s";d.style.animationDelay=-Math.random()*40+"s";d.style.setProperty("--r",(Math.random()<.5?-1:1)*(180+Math.random()*540)+"deg");
+if(i%3==0){d.innerHTML=em[i%em.length];d.style.fontSize=24+Math.random()*30+"px"}else{d.style.width=36+Math.random()*50+"px";d.innerHTML=crew(cols[i%cols.length])}bg.appendChild(d)}
+$("hero").innerHTML=["#2ec5ff","#e5262e","#ffe14a","#22c55e","#ff8a1f"].map(c=>crew(c)).join("")})();
+
+/* translation detector */
+let tr=false;
+function flag(){if(tr)return;tr=true;$("warn").style.display="block"}
+function chk(){const h=document.documentElement;if(/translated/.test(h.className)||h.lang!=="en"||document.querySelector("font,.goog-te-banner-frame"))flag()}
+new MutationObserver(chk).observe(document.documentElement,{attributes:true});
+new MutationObserver(chk).observe(document.body,{childList:true,subtree:true});
+setInterval(chk,1500);
+
+function show(n){document.querySelectorAll(".screen").forEach((s,i)=>s.classList.toggle("on",i==n));window.scrollTo(0,0)}
+function start(g){const n=$("nm").value.trim();if(!n){const b=$("nm");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");b.focus();sfx.bad();return}
+S={name:n,g,qs:shuf(Q),i:0,ok:0,busy:false};show(1);$("who").textContent="🧑‍🚀 "+n+" · Group "+g;
+$("pl").innerHTML=crew("#2ec5ff");$("en").innerHTML=SHADOW;$("pl").className="actor";$("en").className="actor";
+$("imps").innerHTML=Array(N).fill(SHADOW).join("");round()}
+function round(){const q=S.cur=S.qs[S.i];S.phase=1;S.busy=false;S.pool=shuf([...q.w.split(" "),...(q.x?[q.x]:[])]);S.ans=[];
+$("rnd").textContent="Round "+(S.i+1)+"/"+N;$("sc").textContent="✅ "+S.ok;$("ph1").style.display="";$("ph2").style.display="none";$("es").value="";draw()}
+function draw(){["pool","ans"].forEach(k=>{const box=$(k);box.innerHTML="";S[k].forEach((t,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=()=>{if(S.busy||S.phase!=1)return;S[k=="pool"?"ans":"pool"].push(S[k].splice(i,1)[0]);sfx.pick();draw()};box.appendChild(b)})});$("qm").textContent=S.cur.q?"?":"."}
+function reset(){if(S.busy)return;S.pool=shuf([...S.pool,...S.ans]);S.ans=[];draw()}
+function checkOrder(){if(S.busy)return;if(S.ans.join(" ")===S.cur.w){S.phase=2;sfx.ok();$("ph1").style.display="none";$("ph2").style.display="";$("eng").textContent=S.cur.w+(S.cur.q?"?":".");$("es").focus()}else fail("order")}
+$("es").addEventListener("keydown",e=>{if(e.key==="Enter")checkTr()});
+const norm=s=>" "+s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()+" ";
+function checkTr(){if(S.busy)return;const t=norm($("es").value);if(t.trim().length<3){const b=$("es");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");return}
+S.cur.g.every(gr=>gr.some(k=>t.includes(k)))?win():fail("tr")}
+
+const dist=()=>$("arena").clientWidth*.88-110;
+async function fx(e){const f=$("fx");f.textContent=e;f.className="fx on";await sleep(700);f.className="fx"}
+async function win(){S.busy=true;const p=$("pl"),e=$("en");p.style.transform=`translateX(${dist()}px)`;await sleep(650);sfx.stab();fx("🔪");e.classList.add("dead");await sleep(300);sfx.ok();fx("💥");
+document.querySelectorAll("#imps svg")[S.ok].classList.add("x");S.ok++;$("sc").textContent="✅ "+S.ok;await sleep(800);p.style.transform="";await sleep(500);e.className="actor";e.innerHTML=SHADOW;next()}
+function next(){S.i++;S.i>=N?finish():round()}
+async function fail(why){S.busy=true;const p=$("pl"),e=$("en"),a=Math.floor(Math.random()*COL.length),ar=$("arena");
+ar.classList.add("dark");sfx.bad();await sleep(1200);ar.classList.remove("dark");
+e.innerHTML=crew(COL[a][1],"#ff3b3b");e.style.transform=`translateX(-${dist()}px)`;await sleep(700);sfx.stab();p.classList.add("hit");fx("🔪");await sleep(900);p.classList.remove("hit");
+e.style.transform="";await sleep(500);e.innerHTML=SHADOW;suspects(a,why)}
+function suspects(a,why){const c=S.cur;$("ovc").innerHTML=`<h2 style="margin:0;color:#ff5c5c;font-size:2rem">😱 You were attacked!</h2><p class="hint">Who was the impostor? Pick the color you saw.</p><div class="sus">${COL.map((x,i)=>`<button onclick="guess(${i},${a},'${why}')">${crew(x[1])}<br>${x[0]}</button>`).join("")}</div>`;$("ov").classList.add("on")}
+async function guess(i,a,why){const c=S.cur,txt=(why=="order"?"Your word order was wrong. ":"Your translation needs work. ")+"Correct: <b>"+c.w+(c.q?"?":".")+"</b><br>"+c.es;
+if(i===a){sfx.ok();$("ovc").innerHTML=`<h2 style="margin:0;color:#8dff9e;font-size:2rem">🛡️ You found the ${COL[a][0]} impostor!</h2><p class="small">You survive. No penalty!</p><div class="ans">${txt}</div><button class="btn go" onclick="$('ov').classList.remove('on');next()">Keep going</button>`}
+else{sfx.bad();$("ovc").innerHTML=`<h2 style="margin:0;color:#ff5c5c;font-size:2rem">💀 Wrong! It was ${COL[a][0]}.</h2><div class="ans">${txt}</div>`;await sleep(1800);$("ov").classList.remove("on");$("pl").classList.add("dead");await sleep(1200);lose()}}
+function lose(){show(2);$("end").className="card lose";$("end").innerHTML=`<h2>💀 The computer wins!</h2><div class="hero">${crew("#e5262e")}${crew("#2b2b40","#ff3b3b")}</div><p class="sub">${S.name}, you were eliminated in round ${S.i+1}.<br>Study the sentences and try again!</p><div class="row"><button class="btn A" onclick="start('${S.g}')">Restart game</button></div>`}
+function finish(){show(2);const perfect=S.ok===N,gr=perfect?10:Math.round(S.ok/N*100)/10;$("end").className="card";
+$("end").innerHTML=`<div class="cert"><div class="hero">${crew("#2ec5ff")}${crew("#ffe14a")}</div><h2>${perfect?"PERFECT MISSION!":"MISSION COMPLETE!"}</h2><div class="nm">${S.name.replace(/</g,"&lt;")} · Group ${S.g}</div><div class="score">${gr}<span style="font-size:.4em">/10</span></div><p class="small">AT SCHOOL · 4th Grade · ${S.ok}/${N} correct</p><p class="small">${new Date().toLocaleDateString("en-US")} · Teacher Lizbeth Garay Alvarado</p>${tr?'<p class="small" style="background:#000a;border-radius:10px;padding:6px;color:#ffe14a">⚠ Completed with a translated page</p>':""}</div><p class="by">📸 Take a screenshot of this card and send it to your teacher!</p><div class="row"><button class="btn A" onclick="start('${S.g}')">Play again</button></div>`;
+if(perfect){sfx.ok();for(let i=0;i<40;i++){const c=document.createElement("div");c.className="conf";c.textContent=["🎉","⭐","🎊","✨"][i%4];c.style.left=Math.random()*100+"%";c.style.animationDuration=2+Math.random()*3+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}}}
+</script>
+</body>
+</html>
